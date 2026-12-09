@@ -30,7 +30,15 @@ jobs:
           cache: "pnpm"
 
       - name: Install pnpm dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: |
+          mkdir -p external/dreamlandjs
+          cd external/dreamlandjs
+          git init -q
+          git remote add origin https://github.com/MercuryWorkshop/dreamlandjs
+          git fetch --depth 1 origin 9dfb8bc19b186d955d8fed4cee4aa4a19197d778
+          git checkout -q --detach FETCH_HEAD
+          cd ../..
+          pnpm install --no-frozen-lockfile
 
       - name: Setup Rewriter Toolchain
         uses: ./packages/scramjet/.github/actions/setup-rewriter-toolchain
@@ -85,7 +93,15 @@ jobs:
           cache: "pnpm"
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: |
+          mkdir -p external/dreamlandjs
+          cd external/dreamlandjs
+          git init -q
+          git remote add origin https://github.com/MercuryWorkshop/dreamlandjs
+          git fetch --depth 1 origin 9dfb8bc19b186d955d8fed4cee4aa4a19197d778
+          git checkout -q --detach FETCH_HEAD
+          cd ../..
+          pnpm install --no-frozen-lockfile
 
       - name: Get artifacts
         uses: actions/download-artifact@v4
@@ -121,7 +137,15 @@ jobs:
           cache: "pnpm"
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: |
+          mkdir -p external/dreamlandjs
+          cd external/dreamlandjs
+          git init -q
+          git remote add origin https://github.com/MercuryWorkshop/dreamlandjs
+          git fetch --depth 1 origin 9dfb8bc19b186d955d8fed4cee4aa4a19197d778
+          git checkout -q --detach FETCH_HEAD
+          cd ../..
+          pnpm install --no-frozen-lockfile
 
       - name: Get artifacts (scramjet/core)
         uses: actions/download-artifact@v4
@@ -186,7 +210,15 @@ jobs:
           cache: "pnpm"
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: |
+          mkdir -p external/dreamlandjs
+          cd external/dreamlandjs
+          git init -q
+          git remote add origin https://github.com/MercuryWorkshop/dreamlandjs
+          git fetch --depth 1 origin 9dfb8bc19b186d955d8fed4cee4aa4a19197d778
+          git checkout -q --detach FETCH_HEAD
+          cd ../..
+          pnpm install --no-frozen-lockfile
 
       - name: Get artifacts
         uses: actions/download-artifact@v4
